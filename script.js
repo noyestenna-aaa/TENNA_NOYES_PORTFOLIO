@@ -75,6 +75,13 @@
     });
   };
 
+  // A page restored from the browser's back/forward cache keeps its old classes.
+  // Clear the outgoing transition overlay so the restored page is visible again.
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-transition');
+    document.body.classList.add('is-ready');
+  });
+
   document.addEventListener('DOMContentLoaded', () => {
     setCurrentYear();
     initCursor();
