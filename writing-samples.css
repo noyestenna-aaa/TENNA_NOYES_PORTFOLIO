@@ -1,0 +1,174 @@
+/* Writing samples: an editorial collection with three distinct, coordinated sections */
+.page-writing-samples {
+  --writing-rule: color-mix(in srgb, var(--page-accent) 68%, var(--line));
+}
+
+.writing-samples-story {
+  width: min(100% - 2.5rem, 900px);
+}
+
+.writing-samples-heading {
+  min-height: min(58vh, 520px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(4.5rem, 10vw, 8rem);
+}
+
+.writing-samples-heading h1 {
+  max-width: 9ch;
+  font-size: clamp(3.4rem, 9vw, 6.8rem);
+}
+
+.writing-samples-heading .intro {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  margin-bottom: 2.25rem;
+  color: #d7ded8;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  width: fit-content;
+  color: var(--page-accent);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.scroll-cue__line {
+  width: 3.25rem;
+  height: 1px;
+  background: currentColor;
+  transition: width 260ms var(--ease-out);
+}
+
+.scroll-cue:hover .scroll-cue__line { width: 4.5rem; }
+
+.genre-section {
+  position: relative;
+  margin: 0 0 clamp(4.5rem, 9vw, 7.5rem);
+  scroll-margin-top: 6rem;
+}
+
+.genre-heading {
+  display: grid;
+  grid-template-columns: 5.25rem 1fr;
+  align-items: end;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.genre-heading .eyebrow { margin-bottom: .45rem; }
+
+.genre-heading h2 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+  line-height: 1.14;
+}
+
+.genre-number {
+  margin: 0;
+  color: color-mix(in srgb, var(--page-accent) 76%, #fff);
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  font-weight: 800;
+  line-height: .85;
+  letter-spacing: -.06em;
+  opacity: .72;
+}
+
+.genre-box {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--writing-rule);
+  border-radius: 1.15rem;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--page-accent) 7%, var(--surface)), transparent 48%),
+    var(--surface);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .16);
+}
+
+.genre-box::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: clamp(1.25rem, 3vw, 2rem);
+  width: 5rem;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--page-accent);
+}
+
+.genre-creative { --page-accent: #e2a982; }
+.genre-research { --page-accent: #d9acc6; }
+.genre-technical { --page-accent: #8fc9d0; }
+
+.genre-section .sample-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  margin-top: 0;
+}
+
+.genre-section .sample-card {
+  min-height: 290px;
+  background: color-mix(in srgb, var(--surface) 92%, var(--page-accent));
+}
+
+.genre-section .sample-card h3 {
+  max-width: 22ch;
+  font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+}
+
+.genre-section .sample-card .sample-meta {
+  min-height: 2.8em;
+}
+
+.genre-section .secondary-button {
+  margin-top: auto;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--page-accent) 70%, var(--line));
+  color: #fff;
+}
+
+.genre-section .secondary-button:hover {
+  background: var(--page-accent);
+  border-color: var(--page-accent);
+  color: #07110c;
+}
+
+.writing-note {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(1.75rem, 5vw, 3.25rem);
+  border-left: 4px solid var(--page-accent);
+}
+
+.writing-note h2 { max-width: 20ch; }
+
+.writing-note p {
+  max-width: 48rem;
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 1.75;
+}
+
+@media (max-width: 680px) {
+  .writing-samples-story { width: min(100% - 2rem, 900px); }
+  .writing-samples-heading { min-height: auto; padding-top: 4.5rem; }
+  .writing-samples-heading h1 { font-size: clamp(3.15rem, 16vw, 5rem); }
+  .genre-heading { grid-template-columns: 3.35rem 1fr; gap: .75rem; }
+  .genre-number { font-size: 2.35rem; }
+  .genre-box { padding: 1rem; }
+  .genre-section .sample-card { min-height: 0; }
+  .genre-section .sample-card .sample-meta { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .genre-number { transition: transform 260ms var(--ease-out), opacity 260ms ease; }
+  .genre-section:hover .genre-number { transform: rotate(-4deg) translateY(-3px); opacity: 1; }
+}
