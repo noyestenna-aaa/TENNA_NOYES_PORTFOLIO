@@ -1,0 +1,149 @@
+.inner-page-effects {
+  width: 100%;
+  overflow: clip;
+}
+.inner-page-effects .content {
+  width: min(100% - 2.5rem, 900px);
+  max-width: 900px;
+  padding-top: clamp(4.5rem, 10vw, 8rem);
+  padding-bottom: clamp(5rem, 10vw, 9rem);
+}
+.inner-page-effects .page-heading {
+  position: relative;
+  min-height: 38svh;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.inner-page-effects .page-heading::after {
+  position: absolute;
+  right: 0;
+  bottom: 1.5rem;
+  width: clamp(6rem, 18vw, 13rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  content: "";
+}
+.inner-page-effects .page-heading h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 800;
+  letter-spacing: -.075em;
+  line-height: .95;
+}
+.inner-page-effects .page-heading .intro {
+  max-width: 660px;
+  margin-top: 1.5rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+.inner-page-effects .eyebrow { margin-bottom: 1.25rem; }
+.reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, .45em, 0) rotate(1.5deg);
+  filter: blur(5px);
+  transition: opacity 650ms cubic-bezier(.2, .75, .25, 1), transform 650ms cubic-bezier(.2, .75, .25, 1), filter 650ms ease;
+  transition-delay: calc(min(var(--word-index, 0), 22) * 28ms);
+}
+[data-word-reveal].is-visible .reveal-word,
+[data-reveal-card].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0);
+  filter: blur(0);
+}
+[data-reveal-card] {
+  opacity: 0;
+  transform: translate3d(0, 3rem, 0);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out), border-color 260ms ease, box-shadow 260ms ease;
+  transition-delay: var(--card-delay, 0ms);
+}
+.inner-page-effects .card,
+.inner-page-effects .sample-card {
+  position: relative;
+  overflow: hidden;
+}
+.inner-page-effects .card::before,
+.inner-page-effects .sample-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--accent);
+  content: "";
+  transition: height 700ms var(--ease-out) 180ms;
+}
+.inner-page-effects .card.is-visible::before,
+.inner-page-effects .sample-card.is-visible::before { height: 100%; }
+.inner-page-effects .education-item {
+  position: relative;
+  padding: 1.25rem 0;
+}
+.inner-page-effects .education-item::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 140px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+  content: "";
+  transform: scaleX(.35);
+  transform-origin: left;
+  transition: transform 600ms var(--ease-out);
+}
+.inner-page-effects .education-item.is-visible::after { transform: scaleX(1); }
+.inner-page-effects .education-item:hover .edu-year { color: #d3e6d6; }
+.inner-page-effects .edu-year { transition: color 180ms ease, transform 260ms var(--ease-out); }
+.inner-page-effects .education-item:hover .edu-year { transform: translateX(.25rem); }
+.inner-page-effects .experience-list {
+  counter-reset: experience;
+}
+.inner-page-effects .experience-list .education-item {
+  counter-increment: experience;
+}
+.inner-page-effects .experience-list .education-item::before {
+  position: absolute;
+  right: 0;
+  top: .9rem;
+  color: rgba(169, 201, 174, .12);
+  content: "0" counter(experience);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -.08em;
+  line-height: 1;
+  pointer-events: none;
+}
+.inner-page-effects .sample-grid { margin-top: 3rem; }
+.inner-page-effects .sample-card {
+  transform-origin: center bottom;
+}
+.inner-page-effects .sample-card h2 { max-width: 18ch; }
+.inner-page-effects .sample-card .button { overflow: hidden; }
+.inner-page-effects .sample-card .button::after {
+  content: " →";
+  display: inline-block;
+  transition: transform 180ms var(--ease-out);
+}
+.inner-page-effects .sample-card .button:hover::after { transform: translateX(.25rem); }
+.inner-page-effects .citi-training {
+  transition: transform 260ms var(--ease-out), border-color 260ms ease, background 260ms ease;
+}
+.inner-page-effects .citi-training:hover {
+  transform: translateX(.35rem);
+  border-color: var(--accent-deep);
+  background: var(--surface);
+}
+@media (max-width: 680px) {
+  .inner-page-effects .page-heading { min-height: 32svh; }
+  .inner-page-effects .page-heading h1 { font-size: clamp(3.25rem, 16vw, 5.2rem); }
+  .inner-page-effects .education-item::after { left: 0; }
+  .inner-page-effects .experience-list .education-item::before { top: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-word,
+  [data-reveal-card] { opacity: 1; transform: none; filter: none; transition: none; }
+  .inner-page-effects .card::before,
+  .inner-page-effects .sample-card::before { height: 100%; }
+}
