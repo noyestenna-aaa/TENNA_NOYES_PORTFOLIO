@@ -7,8 +7,10 @@
   <meta name="theme-color" content="#070a08">
   <title>Writing Samples | Tenna Noyes</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="inner-page-effects.css">
+  <link rel="stylesheet" href="page-themes.css">
 </head>
-<body>
+<body class="inner-page-effects page-writing-samples">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="index.html">Tenna Noyes<span>Portfolio</span></a>
@@ -21,36 +23,35 @@
   </header>
 
   <main class="content" id="main">
-    <p class="eyebrow">Selected work</p>
-    <h1>Writing Samples</h1>
-    <p class="intro">A selection of my research, technical communication, creative work, and literary analysis.</p>
+    <header class="page-heading">
+      <p class="eyebrow" data-word-reveal>Selected work</p>
+      <h1 data-word-reveal>Writing Samples</h1>
+      <p class="intro" data-word-reveal>A selection of my research, technical communication, creative work, and literary analysis.</p>
+    </header>
 
     <section class="sample-grid" aria-label="Writing samples list">
-      <article class="sample-card">
+      <article class="sample-card" data-reveal-card>
         <p class="sample-tag">Research / Astronomy</p>
         <h2>New Astrometric Measurements of STF 1985</h2>
         <p class="sample-meta">Journal of Double Star Observations (JDSO)</p>
         <p>This study measured the mean position angle and separation of WDS 15559-0210 to investigate whether the system's orbit had changed since its last published position.</p>
         <a href="https://doublestarsjournal.org/index.php/jdso/article/view/97" class="button secondary-button" target="_blank" rel="noopener noreferrer">Read published article</a>
       </article>
-
-      <article class="sample-card">
+      <article class="sample-card" data-reveal-card>
         <p class="sample-tag">Creative Writing / Short Story</p>
         <h2>Hell Box</h2>
         <p class="sample-meta"><em>Weeds: The Literary Journal of Snow College</em>, 2025</p>
         <p>A six-page short story depicting the final hours of an oil-rig welder and his struggle with mortality in a dangerous line of work.</p>
         <a href="hell-box.html" class="button secondary-button">Read the story</a>
       </article>
-
-      <article class="sample-card">
+      <article class="sample-card" data-reveal-card>
         <p class="sample-tag">Technical Communication / Research Proposal</p>
         <h2>A Research Proposal on Improving API Technical Documentation</h2>
         <p class="sample-meta">Qualitative research design</p>
         <p>This proposal examines which features of API documentation support developers most effectively and where confusion or errors appear in real-world use.</p>
         <a href="api-documentation-proposal.html" class="button secondary-button">Read the proposal</a>
       </article>
-
-      <article class="sample-card">
+      <article class="sample-card" data-reveal-card>
         <p class="sample-tag">Literary Analysis / Cultural Criticism</p>
         <h2>Themes of the Objectified Feminine within Culture</h2>
         <p class="sample-meta">Analysis of <em>The Woman Warrior</em> by Maxine Hong Kingston</p>
@@ -59,9 +60,9 @@
       </article>
     </section>
 
-    <section class="card" aria-labelledby="sample-notes">
-      <h2 id="sample-notes">What I bring to writing projects</h2>
-      <p>I write with clarity, structure, and empathy. My work focuses on making complex ideas accessible, improving usability, and helping readers quickly understand the information that matters most.</p>
+    <section class="card" data-reveal-card aria-labelledby="sample-notes">
+      <h2 id="sample-notes" data-word-reveal>What I bring to writing projects</h2>
+      <p data-word-reveal>I write with clarity, structure, and empathy. My work focuses on making complex ideas accessible, improving usability, and helping readers quickly understand the information that matters most.</p>
     </section>
   </main>
 
