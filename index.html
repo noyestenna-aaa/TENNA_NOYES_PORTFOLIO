@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#070a08">
   <title>Home | Tenna Noyes</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home-effects.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -19,11 +20,50 @@
       <a href="writing-samples.html">Writing Samples</a>
     </nav>
   </header>
-  <main class="hero" id="main">
-    <p class="eyebrow">Welcome</p>
-    <h1>Hi, I’m Tenna Noyes.</h1>
-    <p class="intro">I’m a technical writer, author, and UX designer with a passion for creativity, clear communication, and efficiency. I’m currently pursuing a bachelor’s degree in Technical and Professional Writing while building toward a career as an API technical writer, and I plan to continue my education in astrophysics and astronomy. Outside of work and study I enjoy drawing, reading, and hiking with my dog, Joey.</p>
-    <a class="button" href="work-experience.html">Explore my experience</a>
+  <main class="home-story" id="main">
+    <section class="hero story-hero" aria-labelledby="hero-title">
+      <p class="eyebrow" data-word-reveal>Welcome</p>
+      <h1 id="hero-title" data-word-reveal>Hi, I’m Tenna Noyes.</h1>
+      <p class="intro" data-word-reveal>I’m a technical writer, author, and UX designer with a passion for creativity, clear communication, and efficiency. I’m currently pursuing a bachelor’s degree.</p>
+      <a class="button" href="work-experience.html">Explore my experience <span aria-hidden="true">↗</span></a>
+      <a class="scroll-cue" href="#my-approach"><span class="scroll-cue__line" aria-hidden="true"></span>Scroll to explore</a>
+    </section>
+
+    <section class="story-section story-statement" id="my-approach" aria-labelledby="statement-title">
+      <p class="eyebrow" data-word-reveal>A little about my approach</p>
+      <h2 id="statement-title" class="statement-heading" data-word-reveal>Good words make complex things feel <span>clear.</span></h2>
+      <p class="statement-copy" data-word-reveal>I bring curiosity, creativity, and care to the way people understand and use information. The best experiences make clarity feel effortless.</p>
+      <span class="orbit-mark" aria-hidden="true">T<span>.</span></span>
+    </section>
+
+    <section class="story-section story-practice" aria-labelledby="practice-title">
+      <p class="eyebrow" data-word-reveal>Where ideas meet people</p>
+      <h2 id="practice-title" data-word-reveal>Three ways I make an impact.</h2>
+      <div class="practice-grid">
+        <article class="practice-card" data-word-reveal>
+          <span class="practice-number" aria-hidden="true">01</span>
+          <h3>Technical writing</h3>
+          <p>Turning detailed information into guidance people can actually use.</p>
+        </article>
+        <article class="practice-card" data-word-reveal>
+          <span class="practice-number" aria-hidden="true">02</span>
+          <h3>UX design</h3>
+          <p>Shaping thoughtful experiences around real people and their needs.</p>
+        </article>
+        <article class="practice-card" data-word-reveal>
+          <span class="practice-number" aria-hidden="true">03</span>
+          <h3>Creative work</h3>
+          <p>Bringing imagination and a clear point of view to every project.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="story-section story-end" aria-labelledby="end-title">
+      <p class="eyebrow" data-word-reveal>Keep exploring</p>
+      <h2 id="end-title" data-word-reveal>Thoughtful work.<br><span>Clear impact.</span></h2>
+      <a class="button" href="work-experience.html">See what I’ve done <span aria-hidden="true">↗</span></a>
+      <div class="end-decoration" aria-hidden="true"></div>
+    </section>
   </main>
   <footer><p>© <span id="year"></span> Tenna Noyes</p></footer>
   <script src="script.js"></script>

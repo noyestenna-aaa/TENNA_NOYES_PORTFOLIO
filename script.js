@@ -47,6 +47,49 @@
     document.body.classList.add('is-ready');
   };
 
+  const initWordReveals = () => {
+    const revealElements = document.querySelectorAll('[data-word-reveal]');
+    if (!revealElements.length) return;
+
+    revealElements.forEach((element) => {
+      const originalText = element.textContent.trim();
+      element.setAttribute('aria-label', originalText);
+      element.replaceChildren();
+      const pieces = originalText.split(/(\s+)/);
+      let wordIndex = 0;
+
+      pieces.forEach((piece) => {
+        if (/^\s+$/.test(piece)) {
+          element.append(document.createTextNode(piece));
+          return;
+        }
+        if (!piece) return;
+        const word = document.createElement('span');
+        word.className = 'reveal-word';
+        word.setAttribute('aria-hidden', 'true');
+        word.style.setProperty('--word-index', wordIndex++);
+        word.textContent = piece;
+        element.append(word);
+      });
+    });
+
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      revealElements.forEach((element) => element.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    revealElements.forEach((element) => observer.observe(element));
+  };
+
   const initPageTransitions = () => {
     document.querySelectorAll('a[href]').forEach((link) => {
       const href = link.getAttribute('href');
@@ -85,6 +128,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     setCurrentYear();
     initCursor();
+    initWordReveals();
     initPageTransitions();
   });
 })();
