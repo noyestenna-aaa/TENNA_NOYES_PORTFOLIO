@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="inner-page-effects.css">
   <link rel="stylesheet" href="page-themes.css">
+  <link rel="stylesheet" href="writing-samples.css">
 </head>
 <body class="inner-page-effects page-writing-samples">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,45 +23,85 @@
     </nav>
   </header>
 
-  <main class="content" id="main">
-    <header class="page-heading">
+  <main class="content writing-samples-story" id="main">
+    <header class="page-heading writing-samples-heading">
       <p class="eyebrow" data-word-reveal>Selected work</p>
       <h1 data-word-reveal>Writing Samples</h1>
-      <p class="intro" data-word-reveal>A selection of my research, technical communication, creative work, and literary analysis.</p>
+      <p class="intro" data-word-reveal>Research, technical communication, creative work, and literary analysis—organized by genre.</p>
+      <a class="scroll-cue" href="#technical-writing"><span class="scroll-cue__line" aria-hidden="true"></span>Explore the collection</a>
     </header>
 
-    <section class="sample-grid" aria-label="Writing samples list">
-      <article class="sample-card" data-reveal-card>
-        <p class="sample-tag">Research / Astronomy</p>
-        <h2>New Astrometric Measurements of STF 1985</h2>
-        <p class="sample-meta">Journal of Double Star Observations (JDSO)</p>
-        <p>This study measured the mean position angle and separation of WDS 15559-0210 to investigate whether the system's orbit had changed since its last published position.</p>
-        <a href="https://doublestarsjournal.org/index.php/jdso/article/view/97" class="button secondary-button" target="_blank" rel="noopener noreferrer">Read published article</a>
-      </article>
-      <article class="sample-card" data-reveal-card>
-        <p class="sample-tag">Creative Writing / Short Story</p>
-        <h2>Hell Box</h2>
-        <p class="sample-meta"><em>Weeds: The Literary Journal of Snow College</em>, 2025</p>
-        <p>A six-page short story depicting the final hours of an oil-rig welder and his struggle with mortality in a dangerous line of work.</p>
-        <a href="hell-box.html" class="button secondary-button">Read the story</a>
-      </article>
-      <article class="sample-card" data-reveal-card>
-        <p class="sample-tag">Technical Communication / Research Proposal</p>
-        <h2>A Research Proposal on Improving API Technical Documentation</h2>
-        <p class="sample-meta">Qualitative research design</p>
-        <p>This proposal examines which features of API documentation support developers most effectively and where confusion or errors appear in real-world use.</p>
-        <a href="api-documentation-proposal.html" class="button secondary-button">Read the proposal</a>
-      </article>
-      <article class="sample-card" data-reveal-card>
-        <p class="sample-tag">Literary Analysis / Cultural Criticism</p>
-        <h2>Themes of the Objectified Feminine within Culture</h2>
-        <p class="sample-meta">Analysis of <em>The Woman Warrior</em> by Maxine Hong Kingston</p>
-        <p>This analysis explores how Kingston reveals the objectification and silencing of women through themes of assimilation, shame, and cultural expectation.</p>
-        <a href="objectified-feminine.html" class="button secondary-button">Read the analysis</a>
-      </article>
+    <section class="genre-section genre-technical" id="technical-writing" aria-labelledby="technical-writing-title">
+      <header class="genre-heading">
+        <p class="genre-number" aria-hidden="true">01</p>
+        <div>
+          <p class="eyebrow">Technical Writing</p>
+          <h2 id="technical-writing-title" data-word-reveal>Clear information for real users</h2>
+        </div>
+      </header>
+      <div class="genre-box">
+        <div class="sample-grid">
+          <article class="sample-card" data-reveal-card>
+            <p class="sample-tag">Technical Communication / Research Proposal</p>
+            <h3>A Research Proposal on Improving API Technical Documentation</h3>
+            <p class="sample-meta">Qualitative research design</p>
+            <p>This proposal examines which features of API documentation support developers most effectively and where confusion or errors appear in real-world use.</p>
+            <a href="api-documentation-proposal.html" class="button secondary-button">Read the proposal</a>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="card" data-reveal-card aria-labelledby="sample-notes">
+    <section class="genre-section genre-creative" id="creative-writing" aria-labelledby="creative-writing-title">
+      <header class="genre-heading">
+        <p class="genre-number" aria-hidden="true">02</p>
+        <div>
+          <p class="eyebrow">Creative Writing</p>
+          <h2 id="creative-writing-title" data-word-reveal>Storytelling shaped by voice and place</h2>
+        </div>
+      </header>
+      <div class="genre-box">
+        <div class="sample-grid">
+          <article class="sample-card" data-reveal-card>
+            <p class="sample-tag">Creative Writing / Short Story</p>
+            <h3>Hell Box</h3>
+            <p class="sample-meta"><em>Weeds: The Literary Journal of Snow College</em>, 2025</p>
+            <p>A six-page short story depicting the final hours of an oil-rig welder and his struggle with mortality in a dangerous line of work.</p>
+            <a href="hell-box.html" class="button secondary-button">Read the story</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="genre-section genre-research" id="research-writing" aria-labelledby="research-writing-title">
+      <header class="genre-heading">
+        <p class="genre-number" aria-hidden="true">03</p>
+        <div>
+          <p class="eyebrow">Research Writing</p>
+          <h2 id="research-writing-title" data-word-reveal>Inquiry grounded in evidence and culture</h2>
+        </div>
+      </header>
+      <div class="genre-box">
+        <div class="sample-grid">
+          <article class="sample-card" data-reveal-card>
+            <p class="sample-tag">Research / Astronomy</p>
+            <h3>New Astrometric Measurements of STF 1985</h3>
+            <p class="sample-meta">Journal of Double Star Observations (JDSO)</p>
+            <p>This study measured the mean position angle and separation of WDS 15559-0210 to investigate whether the system's orbit had changed since its last published position.</p>
+            <a href="https://doublestarsjournal.org/index.php/jdso/article/view/97" class="button secondary-button" target="_blank" rel="noopener noreferrer">Read published article</a>
+          </article>
+          <article class="sample-card" data-reveal-card>
+            <p class="sample-tag">Literary Analysis / Cultural Criticism</p>
+            <h3>Themes of the Objectified Feminine within Culture</h3>
+            <p class="sample-meta">Analysis of <em>The Woman Warrior</em> by Maxine Hong Kingston</p>
+            <p>This analysis explores how Kingston reveals the objectification and silencing of women through themes of assimilation, shame, and cultural expectation.</p>
+            <a href="objectified-feminine.html" class="button secondary-button">Read the analysis</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="card writing-note" data-reveal-card aria-labelledby="sample-notes">
       <h2 id="sample-notes" data-word-reveal>What I bring to writing projects</h2>
       <p data-word-reveal>I write with clarity, structure, and empathy. My work focuses on making complex ideas accessible, improving usability, and helping readers quickly understand the information that matters most.</p>
     </section>
