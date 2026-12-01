@@ -27,6 +27,13 @@
       <h2 id="experience-details">Professional experience</h2>
       <ul class="education-list experience-list">
         <li class="education-item">
+          <span class="edu-year">February 2026 – Present</span>
+          <div class="edu-copy">
+            <h3>Administrative Assistant &amp; Receptionist</h3>
+            <p>Supported administrative operations and provided front-desk assistance.</p>
+          </div>
+        </li>
+        <li class="education-item">
           <span class="edu-year">Aug 2026–Dec 2026</span>
           <div class="edu-copy">
             <h3>Managing Editor and Website Designer</h3>
@@ -45,13 +52,6 @@
           <div class="edu-copy">
             <h3>Freelance Editor</h3>
             <p>Edited written materials for clarity, grammar, and consistency.</p>
-          </div>
-        </li>
-        <li class="education-item">
-          <span class="edu-year">February 2026 – Present</span>
-          <div class="edu-copy">
-            <h3>Administrative Assistant &amp; Receptionist</h3>
-            <p>Supported administrative operations and provided front-desk assistance.</p>
           </div>
         </li>
       </ul>
@@ -109,7 +109,7 @@
         link.addEventListener('click', (event) => {
           if (link.target === '_blank') return;
 
-          event.preventDefault();
+          event.preventEvent();
           body.classList.remove('is-ready');
           body.classList.add('page-transition');
 
